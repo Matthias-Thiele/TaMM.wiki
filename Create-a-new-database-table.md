@@ -1,0 +1,3 @@
+A database table is accessed via a data object that contains the column data for a row for read or write access and via an access class derived from DBTable, which triggers the actual database operations.
+
+The DBTable class should be an abstract class. To simplify the use of unit tests, it is a normal Java class. However, it should not be instantiated directly. In modern Java you would rather use record classes for the data objects. Since these are also used for JSON data transfer and it is not clear to me how the records work with GSON, normal Java classes are also used here.
