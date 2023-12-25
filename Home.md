@@ -1,5 +1,7 @@
 Welcome to the TaMM wiki!
 
+**Even though the program currently has a purely German user interface, it is planned to be internationalized in the future. For this reason, the developer documentation is created in English with the help of Google Translate.**
+
 # Goals and boundaries
 
 The duty of this task management is to record and monitor individual appointments or periodic appointments. It is not the aim of this program to replace a document management or workflow system. In a document management system, the focus is on the documents and optional dates are assigned. In a workflow system, there is generally not just one appointment, but it is usually a complete process chain.
