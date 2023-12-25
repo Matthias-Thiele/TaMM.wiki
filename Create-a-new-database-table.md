@@ -51,6 +51,9 @@ Next, the SELECT statement is prepared to read the entry. For this purpose, the 
         logger.debug("SQL: " + cmd);
 
         try {
+
+For the actual reading process, a prepared statement is created and the parameters are filled with the ID or name/email address.
+
           try (var stmt = conn.getConnection().prepareStatement(cmd)) {
             if (byNameOrMail == null) {
               stmt.setInt(1, byId);
@@ -59,14 +62,21 @@ Next, the SELECT statement is prepared to read the entry. For this purpose, the 
               stmt.setString(2, byNameOrMail);
             }
 
+The statement is then executed and checked to see if there are any hits. If no entry was found, an exception is thrown.
+
             var userRows = stmt.executeQuery();
             if (!userRows.next()) {
               logger.info("User not found: " + byId + ", " + byNameOrMail);
               throw new TammError("User not found.");
             }
 
+Filling the UserData object from the column data is done via an outsourced function, as this is also used in other places (e.g. to read a user list).
+
             result = getData(userRows);
           }
+
+Errors at the SQL level are generally caught and written to the log file. A generic TammError is thrown further down the line because it is not desired to pass internal information into the web interface.
+
         } catch (SQLException ex) {
           logger.warn("Error writing user data.", ex);
           throw new TammError("Error writing user data.");
@@ -74,3 +84,19 @@ Next, the SELECT statement is prepared to read the entry. For this purpose, the 
         return result;
       }
 
+The getData function creates the UserData object and reads all columns of the hit row and transfers these values ​​to the UserData member variables. This is done manually to avoid the overhead of reflection access. In return, there is a one-time increase in effort required to create the table - but it is manageable.
+
+    private UserData getData(ResultSet userRows) throws SQLException {
+      UserData result = new UserData();
+
+      result.id = userRows.getInt(1);
+      result.name = userRows.getString(2);
+      result.pwd = userRows.getString(3);
+      result.mail = userRows.getString(4);
+      result.setFlags(userRows.getInt(5));
+      result.supervisorId = userRows.getInt(6);
+      result.administratorId = userRows.getInt(7);
+      result.lastLogin = userRows.getString(8);
+
+      return result;
+    }
