@@ -14,3 +14,4 @@ To ensure easy installation, care was taken to ensure that the system sets up al
 
 # Content
 [Developer Information](https://github.com/Matthias-Thiele/TaMM/wiki/Developer-information)
+[Privacy and security](https://github.com/Matthias-Thiele/TaMM/wiki/Privacy-and-security)
